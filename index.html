@@ -69,6 +69,7 @@ h2{font-size:clamp(28px,4.4vw,38px);font-weight:600;margin-bottom:6px}
 :root[data-theme=dark] .stat b{color:var(--goldf)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:var(--goldf)}}
 .stat span{color:var(--soft);font-size:14px}
+.stat b.hc{display:flex;align-items:baseline;gap:8px;font-size:24px}.stat b.hc span{color:inherit;font-size:inherit}.stat b.hc small{font:500 13px Sarabun,sans-serif;color:var(--soft)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:22px}
 /* boarding pass */
 .pass{display:grid;grid-template-columns:minmax(0,1fr) 120px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
@@ -281,7 +282,7 @@ label{font:500 14px Kanit;display:block;margin-bottom:6px}
     <div class="stats">
       <div class="card stat"><b>26 dez</b><span>Embarque em Guarulhos</span></div>
       <div class="card stat"><b>23h35</b><span>Porta a porta até Bangkok</span></div>
-      <div class="card stat"><b>+10h</b><span>Bangkok à frente de SP</span></div>
+      <div class="card stat"><b class="hc"><span id="h-bkk">--:--</span><small>🇹🇭 Tailândia</small></b><b class="hc"><span id="h-sp">--:--</span><small>🇧🇷 São Paulo</small></b><span>Agora · Tailândia 10h à frente</span></div>
       <div class="card stat"><b>2 países</b><span>Tailândia e Singapura</span></div>
     </div>
     <div class="grid2">
@@ -726,6 +727,9 @@ countdown();const cdTimer=setInterval(countdown,1000);
 const tick=()=>{
  const f=tz=>new Intl.DateTimeFormat("pt-BR",{timeZone:tz,hour:"2-digit",minute:"2-digit",weekday:"short"}).format(new Date());
  $("c-sp").textContent=f("America/Sao_Paulo");$("c-doh").textContent=f("Asia/Qatar");$("c-bkk").textContent=f("Asia/Bangkok");$("c-sin").textContent=f("Asia/Singapore")};
+const hm=tz=>new Intl.DateTimeFormat("pt-BR",{timeZone:tz,hour:"2-digit",minute:"2-digit"}).format(new Date());
+function tickHome(){try{$("h-bkk").textContent=hm("Asia/Bangkok");$("h-sp").textContent=hm("America/Sao_Paulo")}catch(e){}}
+tickHome();setInterval(tickHome,1000);
 tick();const timer=setInterval(tick,30000);
 
 /* flights */
