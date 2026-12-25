@@ -802,7 +802,8 @@ const ROTA=[["🇧🇷","São Paulo","26/12"],["🇹🇭","Bangkok","27/12 a 31/
 ["rota-in","rota-st"].forEach(id=>{$(id).innerHTML=ROTA.map(r=>`<div><span style="font-size:20px">${r[0]}</span><b>${r[1]}</b><span>${r[2]}</span></div>`).join("")});
 /* status */
 const RES=[
- {d:"26",m:"dez",name:"TDAC · cartão de chegada da Tailândia",info:"Preencher online nos 3 dias antes de 27/12",st:"to"},
+ {d:"26",m:"dez",name:"TDAC · cartão de chegada da Tailândia",info:"Ricardo ✅ nº 29A1759 (chegada 27/12, QR828) · Milene: preencher até 26/12 em tdac.immigration.go.th",st:"to",pdf:"tdac-ricardo",lb:"Baixar TDAC do Ricardo (PDF)"},
+ {d:"26",m:"dez",name:"Vacina de febre amarela · certificado internacional",info:"Ricardo ✅ válido de 25/12/2026 por toda a vida · Milene: levar o certificado dela (CIVP)",st:"to",pdf:"vacina-ricardo",lb:"Baixar certificado do Ricardo (PDF)"},
  {d:"27",m:"dez",name:"Passeio Wat Pho + Wat Arun com guia",info:"GetYourGuide GYG32LRMLRWX · dom 27/12, 16:45 · entrada do Wat Pho (píer Tha Tien) · 2 adultos · entradas dos templos à parte · cancelamento grátis até 26/12, 16:45",st:"ok",pdf:"passeio-templos"},
  {d:"28",m:"dez",name:"Excursão mercado flutuante + mercado do trem",info:"GetYourGuide GYGVN2W579XL · seg 28/12, 08:30 · Samyan Mitrtown · 2 adultos · cancelamento grátis até 27/12, 08:30",st:"ok",pdf:"passeio-mercados"},
  {d:"28",m:"dez",name:"Jantar no Mazu",info:"Reserva online pelo Chope",st:"to"},
@@ -850,19 +851,20 @@ const renderStatus=()=>{
  $("st-legs").innerHTML=LEGS.map(L=>`<div class="leg"><div class="lh"><span class="fl">${L.f}</span><b>${esc(L.n)}</b><span>${esc(L.dt)}</span></div>`+
   L.tr.map(i=>row(slot(i,"tr"),"Chegada")).join("")+
   (L.ht.length?L.ht.map(i=>row(slot(i,"hotel"),"Hospedagem")).join(""):`<div class="slot none"><span class="ic">${ICO.hotel}</span><span class="sl"><small>Hospedagem</small><b>${L.n==="São Paulo"?"Em casa":"Sem pernoite"}</b></span></div>`)+`</div>`).join("");
- $("st-res").innerHTML=RES.map(r=>`<div class="ri"><div class="dt"><b>${esc(r.d)}</b>${esc(r.m)}</div><div><h4>${esc(r.name)}</h4><p>${esc(r.info)}</p>${r.pdf?`<button type="button" class="mini" data-pdf="${r.pdf}">Baixar voucher (PDF)</button>`:""}${(r.qr||[]).map((q,i)=>` <button type="button" class="mini" data-pdf="${q}">Ingresso ${i+1} (QR)</button>`).join("")}</div><span class="pill ${ST[r.st][1]}">${ST[r.st][0]}</span></div>`).join("");
+ $("st-res").innerHTML=RES.map(r=>`<div class="ri"><div class="dt"><b>${esc(r.d)}</b>${esc(r.m)}</div><div><h4>${esc(r.name)}</h4><p>${esc(r.info)}</p>${r.pdf?`<button type="button" class="mini" data-pdf="${r.pdf}">${r.lb||"Baixar voucher (PDF)"}</button>`:""}${(r.qr||[]).map((q,i)=>` <button type="button" class="mini" data-pdf="${q}">Ingresso ${i+1} (QR)</button>`).join("")}</div><span class="pill ${ST[r.st][1]}">${ST[r.st][0]}</span></div>`).join("");
  $("st-days").innerHTML=DAYS.map(d=>{const n=d.stops.length,k=d.stops.filter(x=>checks[d.id+x.id]).length;
   return`<a class="sd" href="#roteiro" data-go="${d.id}"><div class="h"><b>${d.wd}, ${d.d} ${d.m||"dez"} · ${esc(d.title)}</b>${n?`<span>${k}/${n} feitos</span>`:""}</div>${n?`<ul>${d.stops.map(x=>`<li class="${checks[d.id+x.id]?"ok":""}"><em>${esc(x.t)}</em><span>${esc(x.name)}</span></li>`).join("")}</ul>`:`<div class="empty">Roteiro ainda não definido</div>`}</a>`}).join("");
 };
 ["st-days","st-legs"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.closest("[data-pdf]"))return;const a=e.target.closest("[data-go]");if(!a)return;cur=a.dataset.go;store.set("tl-day",cur);renderDays();renderDay()},true));
 renderStatus();
 /* vouchers com senha */
-const PWCHECK="9377f0f3799c585ad3ef6a92594598acc8fc390f6e77428b8594d9963c6e58b8";
+const PWCHECK="217122bbd8b32921cc31c4c3e461500375f86dcce631c31442f0e57bdfe2c9f8";
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 let pwOk=null,pwDoc="";try{pwOk=sessionStorage.getItem("tl-pw")}catch(e){}
 const pwShow=async()=>{const go=$("pwgo");$("pw").hidden=false;
+ if(pwOk&&await sha("check:"+pwOk)!==PWCHECK){pwOk=null;try{sessionStorage.removeItem("tl-pw")}catch(er){}}
  const img=pwDoc.startsWith("ingresso");
- if(pwOk){const url="docs/"+(await sha(pwOk+":"+pwDoc)).slice(0,24)+(img?".jpg":".pdf");go.href=url;go.hidden=false;go.textContent=img?"Abrir em tela cheia":"Abrir voucher (PDF)";$("pwimg").hidden=!img;if(img)$("pwimg").src=url;$("pwi").hidden=true;$("pwok").hidden=true;$("pwmsg").className="";$("pwmsg").textContent=img?"Mostre este QR code na entrada.":"Senha confirmada. Toque para abrir."}
+ if(pwOk){const url="docs/"+(await sha(pwOk+":"+pwDoc)).slice(0,24)+(img?".jpg":".pdf");go.href=url;go.hidden=false;go.textContent=img?"Abrir em tela cheia":"Abrir documento (PDF)";$("pwimg").hidden=!img;if(img)$("pwimg").src=url;$("pwi").hidden=true;$("pwok").hidden=true;$("pwmsg").className="";$("pwmsg").textContent=img?"Mostre este QR code na entrada.":"Senha confirmada. Toque para abrir."}
  else{go.hidden=true;$("pwimg").hidden=true;$("pwi").hidden=false;$("pwok").hidden=false;$("pwi").value="";$("pwmsg").className="";$("pwmsg").textContent="Digite a senha para abrir o documento.";$("pwi").focus()}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pdf]");if(!b)return;e.preventDefault();pwDoc=b.dataset.pdf;pwShow()});
 $("pwf").addEventListener("submit",async e=>{e.preventDefault();const v=$("pwi").value.trim();
