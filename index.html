@@ -855,8 +855,9 @@ const ROTA=[["🇧🇷","São Paulo","26/12"],["🇹🇭","Bangkok","27/12 a 31/
 ["rota-in","rota-st"].forEach(id=>{$(id).innerHTML=ROTA.map(r=>`<div><span style="font-size:20px">${r[0]}</span><b>${r[1]}</b><span>${r[2]}</span></div>`).join("")});
 /* status */
 const RES=[
- {d:"26",m:"dez",name:"TDAC · cartão de chegada da Tailândia",info:"Ricardo ✅ nº 29A1759 (chegada 27/12, QR828) · Milene: preencher até 26/12 em tdac.immigration.go.th",st:"to",pdf:"tdac-ricardo",lb:"Baixar TDAC do Ricardo (PDF)"},
- {d:"26",m:"dez",name:"Vacina de febre amarela · certificado internacional",info:"Ricardo ✅ válido de 25/12/2026 por toda a vida · Milene: levar o certificado dela (CIVP)",st:"to",pdf:"vacina-ricardo",lb:"Baixar certificado do Ricardo (PDF)"},
+ {d:"26",m:"dez",name:"TDAC do Ricardo · cartão de chegada da Tailândia",info:"Nº 29A1759 · chegada 27/12, QR828 · hotel Novotel Bangkok Bangna",st:"ok",pdf:"tdac-ricardo",lb:"Baixar TDAC do Ricardo (PDF)"},
+ {d:"26",m:"dez",name:"TDAC da Milene · cartão de chegada da Tailândia",info:"Nº E36E526 · chegada 27/12, QR828 · hotel Novotel Bangkok Bangna · vacina de febre amarela declarada (15/12)",st:"ok",pdf:"tdac-milene",lb:"Baixar TDAC da Milene (PDF)"},
+ {d:"26",m:"dez",name:"Vacina de febre amarela · certificado internacional",info:"Ricardo ✅ válido de 25/12/2026 por toda a vida · Milene: vacinada em 15/12, certificado (CIVP) ainda não saiu no gov.br. Levar a carteirinha de vacinação com carimbo e lote.",st:"to",pdf:"vacina-ricardo",lb:"Baixar certificado do Ricardo (PDF)"},
  {d:"27",m:"dez",name:"Passeio Wat Pho + Wat Arun com guia",info:"GetYourGuide GYG32LRMLRWX · dom 27/12, 16:45 · entrada do Wat Pho (píer Tha Tien) · 2 adultos · entradas dos templos à parte · cancelamento grátis até 26/12, 16:45",st:"ok",pdf:"passeio-templos"},
  {d:"28",m:"dez",name:"Excursão mercado flutuante + mercado do trem",info:"GetYourGuide GYGVN2W579XL · seg 28/12, 08:30 · Samyan Mitrtown · 2 adultos · cancelamento grátis até 27/12, 08:30",st:"ok",pdf:"passeio-mercados"},
  {d:"29",m:"dez",name:"Ancient City · ingressos",info:"Headout 35784803 · ter 29/12, 09:00 · 2 adultos · levar passaporte · cancelamento grátis até 28/12, 09:00",st:"ok",pdf:"passeio-ancient"},
