@@ -638,9 +638,10 @@ const DAYS=[
   {id:"volta04",t:"13:00",k:"simple",name:"Volta ao hotel e tarde livre",txt:"A van deixa vocês no hotel por volta das 13h. Tarde livre: praia de Nopparat Thara (3 min a pé), pôr do sol em Ao Nang e, à noite, o mercado Ao Nang Landmark, ao lado do hotel."}
  ]},
  {id:"d05",wd:"Ter",d:"5",m:"jan",title:"Rumo a Phi Phi",theme:"🇹🇭 Phi Phi de 05/01 a 07/01",stops:[
-  {id:"barcopp",si:"ter 05/01 · Nopparat Thara (Ao Nang) → Tonsai",t:"A definir",tn:"barco",pend:true,ill:"r_pp",name:"Barco Krabi → Phi Phi",th:"กระบี่ → เกาะพีพี",what:"Ferry de Krabi (píer de Ao Nang/Nopparat Thara ou Klong Jilad, na cidade) até o píer de Tonsai, em Koh Phi Phi Don.",
-   facts:[["Saída","Píer de Nopparat Thara, Ao Nang (perto do hotel)"],["Chegada","Píer de Tonsai, Phi Phi"],["Duração","≈ 1h30 a 2h"],["Status","A reservar"]],
-   tip:"Sair do píer de Nopparat Thara, perto do hotel. O check-out é às 10h, então escolher o barco da manhã (por volta das 9h a 11h). Há bilhetes com busca no hotel.",map:"Nopparat Thara Pier Krabi"},
+  {id:"checkout05",t:"08:30",k:"simple",name:"Check-out e táxi até o píer",txt:"Fazer o check-out do hotel até 08:30 (limite 10h) e pegar um táxi ou tuk-tuk até o píer de Nopparat Thara, ≈ 5 min, ≈ 100 a 150 THB. O check-in do barco é até 30 min antes, às 09:00."},
+  {id:"barcopp",si:"12Go AAXA7571 · ter 05/01 · 09:30 → 11:30",t:"09:30",tn:"barco",ill:"r_pp",name:"Ferry Ao Nang → Phi Phi",th:"กระบี่ → เกาะพีพี",what:"Aonang Princess Ferry, da Ao Nang Travel And Tour, do píer de Nopparat Thara até o píer de Ton Sai, em Koh Phi Phi Don. Só ida, com as malas. Passagem comprada.",
+   facts:[["Reserva","12Go AAXA7571"],["Saída","Ter, 5 jan 2027 · 09:30 · píer de Nopparat Thara, Ao Nang"],["Chegada","≈ 11:30 · píer de Ton Sai, Koh Phi Phi"],["Barco","Aonang Princess Ferry · Ao Nang Travel And Tour"],["Passageiros","Sandro Jose Ricardo Impellizieri de Oliveira · Milene Rodrigues da Silva"],["Bagagem declarada","4 volumes"],["Check-in","Até 30 min antes (09:00) · mostrar o voucher no celular"],["Valor","R$ 185 pago (2 adultos)"],["Taxa de entrada em Phi Phi","20 THB por pessoa, em dinheiro, no píer"]],
+   tip:"ATENÇÃO: a regra do barco permite 1 mala de até 20 polegadas (≈ 50 cm) + 1 bolsa por pessoa. Mala maior pode ser cobrada como um assento extra. Levar ≈ 1.000 THB em dinheiro para essa taxa, se cobrarem. O tipo de barco pode mudar sem aviso.",map:"Nopparat Thara Pier Krabi",links:[["Baixar voucher (PDF)","pdf:barco-phiphi"]]},
   {id:"hotelpp",si:"05 a 07/01 · 2 noites",t:"A definir",tn:"check-in",pend:true,ill:"praia",name:"Hotel em Phi Phi",th:"5 a 7 de janeiro",what:"Hospedagem em Koh Phi Phi para as noites de 5 e 6 de janeiro. Ainda não reservado.",
    facts:[["Check-in","Ter, 5 jan 2027"],["Check-out","Qui, 7 jan 2027"],["Noites","2"],["Hóspedes","2 adultos"],["Status","A reservar"]],
    tip:"Na ilha não há carros: hotéis perto do píer de Tonsai evitam carregar mala por trilhas ou pegar barco-táxi.",map:"Koh Phi Phi hotels Tonsai"}
@@ -851,6 +852,7 @@ const RES=[
  {d:"30",m:"dez",name:"Safari Park Kanchanaburi + foto no jipe",info:"KKday · qua 30/12, sessão 09:00 · 2 adultos · US$ 130,40 pago · voucher chega até 28/12 · sem cancelamento",st:"ok",pdf:"passeio-safari"},
  {d:"31",m:"dez",name:"Réveillon CAD 2027 · Lanternas celestes",info:"2 ingressos · reserva GYG996QG9ZL3 · Hualiying Travel",st:"ok",qr:["ingresso-1","ingresso-2"]},
  {d:"4",m:"jan",name:"Ao Nang Elephant Sanctuary · meio período",info:"Headout 36046867 · seg 04/01, 09:00 · busca no hotel 08:45 · 2 adultos · R$ 716,46 · cancelamento grátis até 03/01, 09:00",st:"ok",pdf:"passeio-elefantes"},
+ {d:"5",m:"jan",name:"Ferry Ao Nang → Phi Phi · Aonang Princess",info:"12Go AAXA7571 · ter 05/01, 09:30 → 11:30 · píer de Nopparat Thara · check-in 09:00 · 2 adultos · R$ 185 · 4 volumes declarados",st:"ok",pdf:"barco-phiphi"},
  {d:"9",m:"jan",name:"Visto do Camboja (e-Visa)",info:"US$ 30 em evisa.gov.kh + e-Arrival até 7 dias antes",st:"to"},
  {d:"11",m:"jan",name:"SG Arrival Card · Singapura",info:"Preencher online nos 3 dias antes da chegada",st:"to"},
  {d:"13",m:"jan",name:"TDAC · nova entrada na Tailândia",info:"Preencher de novo nos 3 dias antes de 13/01",st:"to"}
