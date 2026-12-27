@@ -739,7 +739,7 @@ countdown();const cdTimer=setInterval(countdown,1000);
 const tick=()=>{
  const f=tz=>new Intl.DateTimeFormat("pt-BR",{timeZone:tz,hour:"2-digit",minute:"2-digit",weekday:"short"}).format(new Date());
  $("c-sp").textContent=f("America/Sao_Paulo");$("c-doh").textContent=f("Asia/Qatar");$("c-bkk").textContent=f("Asia/Bangkok");$("c-sin").textContent=f("Asia/Singapore")};
-const hm=tz=>new Intl.DateTimeFormat("pt-BR",{timeZone:tz,hour:"2-digit",minute:"2-digit"}).format(new Date());
+const hm=tz=>{const d=new Date();const w=new Intl.DateTimeFormat("pt-BR",{timeZone:tz,weekday:"short"}).format(d).replace(".","").toLowerCase();return w+" "+new Intl.DateTimeFormat("pt-BR",{timeZone:tz,hour:"2-digit",minute:"2-digit"}).format(d)};
 function tickHome(){try{$("h-bkk").textContent=hm("Asia/Bangkok");$("h-sp").textContent=hm("America/Sao_Paulo")}catch(e){}}
 tickHome();setInterval(tickHome,1000);
 tick();const timer=setInterval(tick,30000);
